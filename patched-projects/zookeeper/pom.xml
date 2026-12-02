@@ -85,7 +85,7 @@
 
     <jmockit.version>1.50</jmockit.version>
     <jline.version>4.7.1</jline.version>
-    <burningwave.mockdns.version>0.27.2</burningwave.mockdns.version>
+    <burningwave.mockdns.version>0.28.2</burningwave.mockdns.version>
   </properties>
 
   <dependencyManagement>
