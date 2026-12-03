@@ -180,7 +180,7 @@ jobs:
         distribution: 'temurin'
     - name: Setup tests telemetry collection
       id: setup-telemetry
-      uses: mishmash-io/setup-telemetry-collection@26aae469d418878a7d1726c32e111cade233d7dd # v1.0.10
+      uses: mishmash-io/setup-telemetry-collection@f36fcf85257700cce9442058c029afa34751396f # v1.0.10
       with:
         java-agent-version: '2.27.0'
         github-token: ${{ secrets.GITHUB_TOKEN }}
