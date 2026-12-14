@@ -63,6 +63,7 @@
     <karaf.version>4.5.0</karaf.version>
     <jackson.version>2.23.0</jackson.version>
     <jackson-annotations.version>2.23</jackson-annotations.version>
+    <sshd.version>2.20.1</sshd.version>
 
     <opentelemetry.agent.version>2.34.0</opentelemetry.agent.version>
   </properties>
@@ -73,6 +74,13 @@
         <groupId>io.mishmash.stacks.quorum</groupId>
         <artifactId>quorum-server</artifactId>
         <version>${project.version}</version>
+        <scope>import</scope>
+        <type>pom</type>
+      </dependency>
+      <dependency>
+        <groupId>io.mishmash.stacks.karaf</groupId>
+        <artifactId>karaf-features</artifactId>
+        <version>1.0.10</version>
         <scope>import</scope>
         <type>pom</type>
       </dependency>
@@ -107,6 +115,27 @@
       <groupId>org.jline</groupId>
       <artifactId>jline</artifactId>
     </dependency>
+    <dependency>
+      <groupId>org.bouncycastle</groupId>
+      <artifactId>bcprov-jdk18on</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>commons-io</groupId>
+      <artifactId>commons-io</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.sshd</groupId>
+      <artifactId>sshd-core</artifactId>
+      <version>${sshd.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.ow2.asm</groupId>
+      <artifactId>asm</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.xerial.snappy</groupId>
+      <artifactId>snappy-java</artifactId>
+    </dependency>
   </dependencies>
 
   <build>
@@ -137,7 +166,6 @@
             </goals>
             <configuration>
               <target>
-                <!-- ${project.build.outputDirectory}/assembly/etc -->
                 <copy todir="${project.basedir}/src/main/resources/assembly/etc" overwrite="true" filtering="true">
                   <fileset dir="${project.basedir}/src/main/karaf/etc"/>
                   <filterchain>
@@ -165,6 +193,36 @@
                 <regexPropertySetting>
                   <name>jline.version</name>
                   <value>${org.jline:jline:jar}</value>
+                  <regex>.*-(.*)\.jar</regex>
+                  <replacement>$1</replacement>
+                </regexPropertySetting>
+                <regexPropertySetting>
+                  <name>bouncycastle.version</name>
+                  <value>${org.bouncycastle:bcprov-jdk18on:jar}</value>
+                  <regex>.*-(.*)\.jar</regex>
+                  <replacement>$1</replacement>
+                </regexPropertySetting>
+                <regexPropertySetting>
+                  <name>commons-io.version</name>
+                  <value>${commons-io:commons-io:jar}</value>
+                  <regex>.*-(.*)\.jar</regex>
+                  <replacement>$1</replacement>
+                </regexPropertySetting>
+                <regexPropertySetting>
+                  <name>sshd.version</name>
+                  <value>${org.apache.sshd:sshd-core:jar}</value>
+                  <regex>.*-(.*)\.jar</regex>
+                  <replacement>$1</replacement>
+                </regexPropertySetting>
+                <regexPropertySetting>
+                  <name>asm.version</name>
+                  <value>${org.ow2.asm:asm:jar}</value>
+                  <regex>.*-(.*)\.jar</regex>
+                  <replacement>$1</replacement>
+                </regexPropertySetting>
+                <regexPropertySetting>
+                  <name>snappy.version</name>
+                  <value>${org.xerial.snappy:snappy-java:jar}</value>
                   <regex>.*-(.*)\.jar</regex>
                   <replacement>$1</replacement>
                 </regexPropertySetting>
