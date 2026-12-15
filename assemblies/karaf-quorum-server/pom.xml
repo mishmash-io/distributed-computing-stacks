@@ -291,9 +291,11 @@
             <feature>wrap</feature>
             <feature>url</feature>
             <feature>quorum-server</feature>
+            <feature>security-oidc</feature>
           </bootFeatures>
           <startupFeatures>
             <feature>quorum-server</feature>
+            <feature>security-oidc</feature>
           </startupFeatures>
           <generateConsistencyReport>${project.build.directory}/consistency-report</generateConsistencyReport>
         </configuration>

@@ -27,6 +27,7 @@
   <groupId>io.mishmash.stacks.misc</groupId>
   <artifactId>openid</artifactId>
   <version>${misc-openid.version}</version>
+  <packaging>bundle</packaging>
 
   <name>OpenID Connect and UMA tools for SASL authentication and authorization</name>
   <description>
@@ -96,8 +97,8 @@
         <artifactId>maven-compiler-plugin</artifactId>
       </plugin>
       <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-jar-plugin</artifactId>
+        <groupId>org.apache.felix</groupId>
+        <artifactId>maven-bundle-plugin</artifactId>
       </plugin>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
