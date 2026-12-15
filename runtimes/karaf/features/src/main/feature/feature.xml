@@ -391,6 +391,7 @@
     <feature prerequisite="true" dependency="false">scr</feature>
     <feature prerequisite="true" dependency="false">azure-identity</feature>
     <feature prerequisite="true" dependency="false">azure-compute-management</feature>
+    <feature prerequisite="true" dependency="false">security-oidc</feature>
     <conditional>
       <condition>shell</condition>
       <bundle>mvn:io.mishmash.stacks.compute/compute-shell-karaf/${karaf-compute-shell.version}</bundle>
@@ -405,9 +406,6 @@
     <!-- next two needed by org.openapitools/jackson-databind-nullable -->
     <bundle dependency="true">mvn:jakarta.validation/jakarta.validation-api/${jakarta-validation.version}</bundle>
     <bundle dependency="true">mvn:javax.validation/validation-api/${javax-validation.version}</bundle>
-    <bundle dependency="true">mvn:io.mishmash.stacks/stacks-common/${stacks-common.version}</bundle>
-    <bundle dependency="true">mvn:io.mishmash.stacks.security/security-oidc-common/${security-oidc-common.version}</bundle>
-    <bundle dependency="true">mvn:io.mishmash.stacks.security/security-karaf-common/${karaf-security-common.version}</bundle>
     <bundle>mvn:io.mishmash.stacks.security/security-azure/${security-azure.version}</bundle>
     <bundle>mvn:io.mishmash.stacks.security/security-karaf-azure/${karaf-security-azure.version}</bundle>
     <bundle>mvn:io.mishmash.stacks.compute/compute-azure-osgi/${compute-azure.version}</bundle>
@@ -446,5 +444,25 @@
     <bundle dependency="true">mvn:org.apache.commons/commons-lang3/${commons-lang.version}</bundle>
     <bundle dependency="true">mvn:io.mishmash.stacks/stacks-common/${stacks-common.version}</bundle>
     <bundle>mvn:io.mishmash.stacks.compute/compute-shell-karaf/${karaf-compute-shell.version}</bundle>
+  </feature>
+
+  <feature
+      name="security-oidc"
+      description="OpenID Connect JAAS Realm"
+      version="${karaf-security-common.version}">
+    <details>
+      Details on
+      
+      the OpenID Connect JAAS Realm
+    </details>
+    <feature prerequisite="true" dependency="false">scr</feature>
+    <bundle dependency="true">mvn:org.apache.commons/commons-lang3/${commons-lang.version}</bundle>
+    <bundle dependency="true">mvn:com.google.code.gson/gson/${gson.version}</bundle>
+    <bundle dependency="true">mvn:com.nimbusds/nimbus-jose-jwt/${nimbus-jwt.version}</bundle>
+    <bundle dependency="true">mvn:io.mishmash.stacks/stacks-common/${stacks-common.version}</bundle>
+    <bundle dependency="true">mvn:io.mishmash.stacks.security/security-oidc-common/${security-oidc-common.version}</bundle>
+    <bundle dependency="true">mvn:io.mishmash.stacks.security/security-karaf-common/${karaf-security-common.version}</bundle>
+    <bundle>mvn:io.mishmash.stacks.misc/openid/${misc-openid.version}</bundle>
+    <bundle>mvn:io.mishmash.stacks.security/security-karaf-common/${karaf-security-common.version}</bundle>
   </feature>
 </features>
