@@ -136,6 +136,14 @@
       <groupId>org.xerial.snappy</groupId>
       <artifactId>snappy-java</artifactId>
     </dependency>
+    <dependency>
+      <groupId>jakarta.xml.bind</groupId>
+      <artifactId>jakarta.xml.bind-api</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>jakarta.activation</groupId>
+      <artifactId>jakarta.activation-api</artifactId>
+    </dependency>
   </dependencies>
 
   <build>
@@ -223,6 +231,18 @@
                 <regexPropertySetting>
                   <name>snappy.version</name>
                   <value>${org.xerial.snappy:snappy-java:jar}</value>
+                  <regex>.*-(.*)\.jar</regex>
+                  <replacement>$1</replacement>
+                </regexPropertySetting>
+                <regexPropertySetting>
+                  <name>jakarta-xml-bind.version</name>
+                  <value>${jakarta.xml.bind:jakarta.xml.bind-api:jar}</value>
+                  <regex>.*-(.*)\.jar</regex>
+                  <replacement>$1</replacement>
+                </regexPropertySetting>
+                <regexPropertySetting>
+                  <name>jakarta-activation.version</name>
+                  <value>${jakarta.activation:jakarta.activation-api:jar}</value>
                   <regex>.*-(.*)\.jar</regex>
                   <replacement>$1</replacement>
                 </regexPropertySetting>
