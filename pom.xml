@@ -148,7 +148,7 @@
     <hamcrest.version>3.0</hamcrest.version>
     <surefire.version>3.7.0</surefire.version>
     <opentelemetry.agent.version>2.34.0</opentelemetry.agent.version>
-    <opentelemetry.api.version>1.68.0</opentelemetry.api.version>
+    <opentelemetry.api.version>1.69.0</opentelemetry.api.version>
 
     <test.instrumentation.opts></test.instrumentation.opts>
 
