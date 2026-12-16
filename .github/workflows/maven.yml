@@ -28,7 +28,7 @@ permissions:
 
 jobs:
   compile:
-    uses: mishmash-io/github-workflows/.github/workflows/maven_build_with_provenance.yml@16d4657e0787bf58e19fc4dcec5262549714d12d
+    uses: mishmash-io/github-workflows/.github/workflows/maven_build_with_provenance.yml@3f10081f15eb4ff9ee7696c20e6ac16cd1602e27
     permissions:
       id-token: write
       contents: write
