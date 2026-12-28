@@ -60,7 +60,7 @@
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-    <karaf.version>4.5.0</karaf.version>
+    <karaf.version>4.5.1</karaf.version>
     <jackson.version>2.23.0</jackson.version>
     <jackson-annotations.version>2.23</jackson-annotations.version>
     <sshd.version>2.20.1</sshd.version>
